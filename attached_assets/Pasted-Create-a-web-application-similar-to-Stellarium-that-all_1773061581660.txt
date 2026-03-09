@@ -1,0 +1,318 @@
+Create a web application similar to Stellarium that allows users to point their phone or computer at the sky and see real-time labels of stars, constellations, and planets based on their location, time, and device orientation.
+
+The application should run in a browser and use JavaScript, Web APIs, and astronomy libraries.
+
+Project Name
+
+SkyLens – Real Time Star and Planet Identifier
+
+Objective
+
+Build an interactive web app that:
+
+Detects the user's geolocation
+
+Uses current time
+
+Uses device orientation (gyroscope / compass)
+
+Calculates which stars and planets are visible
+
+Displays them on a sky map overlay
+
+Labels objects like:
+
+Stars
+
+Constellations
+
+Planets
+
+Moon
+
+The interface should behave like Stellarium or Sky Map apps.
+
+Tech Stack
+
+Frontend:
+
+HTML
+
+CSS
+
+JavaScript
+
+Three.js (for 3D sky rendering)
+
+TailwindCSS (for UI styling)
+
+Astronomy Libraries:
+
+Astronomy.js
+OR
+
+Stellarium Web Engine
+OR
+
+Celestial.js
+
+APIs:
+
+Geolocation API
+
+Device Orientation API
+
+WebGL (via Three.js)
+
+Optional:
+
+Node.js + Express (if backend required)
+
+Features
+1. Get User Location
+
+Use the browser Geolocation API.
+
+Example:
+
+navigator.geolocation.getCurrentPosition(success, error);
+
+Store:
+
+latitude
+
+longitude
+
+altitude (optional)
+
+2. Get Device Orientation
+
+Use the DeviceOrientation API.
+
+Track:
+
+alpha (compass direction)
+
+beta
+
+gamma
+
+This allows rotating the sky map based on the phone orientation.
+
+3. Calculate Visible Sky Objects
+
+Use an astronomy library to calculate:
+
+star positions
+
+planet positions
+
+moon phase and position
+
+constellation boundaries
+
+Objects should include:
+
+Planets:
+
+Mercury
+
+Venus
+
+Mars
+
+Jupiter
+
+Saturn
+
+Uranus
+
+Neptune
+
+Stars:
+Use a star catalog like:
+
+Hipparcos catalog
+
+Bright star catalog
+
+4. Render the Sky
+
+Use Three.js to render a celestial sphere.
+
+Steps:
+
+Create a sphere representing the sky
+
+Place stars as points
+
+Place planets as sprites
+
+Rotate the sphere based on device orientation
+
+Update positions using time and location
+
+5. Label Celestial Objects
+
+Add text labels above objects such as:
+
+star names
+
+planet names
+
+constellation names
+
+Labels should:
+
+fade when far away
+
+appear when centered in view
+
+6. Sky Map Controls
+
+Allow the user to:
+
+drag the sky using mouse
+
+zoom in/out
+
+toggle constellations
+
+toggle planet labels
+
+toggle grid lines
+
+7. Real Time Time Update
+
+Sky should update every second.
+
+Example:
+
+setInterval(updateSky, 1000);
+8. UI Design
+
+Minimal interface:
+
+Top Bar
+
+Location name
+
+Date and time
+
+Buttons:
+
+Toggle Constellations
+
+Toggle Planets
+
+Toggle Star Labels
+
+Night Mode
+
+9. Star Dataset
+
+Use a dataset of at least 2000 bright stars.
+
+Fields:
+
+name
+right ascension
+declination
+magnitude
+constellation
+
+Convert celestial coordinates to screen positions.
+
+10. Coordinate Conversion
+
+Convert:
+
+RA/Dec → Altitude/Azimuth
+
+Using observer:
+
+latitude
+
+longitude
+
+time
+
+11. Mobile Camera Mode (Optional)
+
+Add an AR mode:
+
+Enable camera
+
+Overlay star labels on the live sky feed
+
+Use:
+
+getUserMedia()
+Project Structure
+/skylens
+
+index.html
+style.css
+script.js
+
+/data
+stars.json
+
+/src
+skyRenderer.js
+astronomyEngine.js
+location.js
+orientation.js
+uiControls.js
+
+/server
+server.js
+Deliverables
+
+The app should:
+
+Detect user location automatically
+
+Calculate visible sky objects
+
+Render a 3D sky map
+
+Allow rotating sky based on device orientation
+
+Label stars and planets
+
+Work on desktop and mobile browsers
+
+Bonus Features
+
+If possible also implement:
+
+Constellation line drawing
+
+Satellite tracking (ISS)
+
+Meteor shower alerts
+
+Time travel mode (see sky in past/future)
+
+Milky Way rendering
+
+Expected Output
+
+The user opens the web app and sees:
+
+a star map
+
+labeled planets
+
+constellations
+
+sky rotating as they move their phone
+
+Similar experience to:
+
+Stellarium
+
+Google Sky Map
+
+Sky Guide
