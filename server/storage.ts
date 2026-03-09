@@ -1,38 +1,37 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { db } from "./db";
+import { savedLocations, stars, type InsertSavedLocation, type SavedLocation, type Star } from "@shared/schema";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getLocations(): Promise<SavedLocation[]>;
+  createLocation(location: InsertSavedLocation): Promise<SavedLocation>;
+  deleteLocation(id: number): Promise<void>;
+  
+  getStars(): Promise<Star[]>;
+  insertStar(star: Omit<Star, "id">): Promise<void>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
+export class DatabaseStorage implements IStorage {
+  async getLocations(): Promise<SavedLocation[]> {
+    return await db.select().from(savedLocations);
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async createLocation(location: InsertSavedLocation): Promise<SavedLocation> {
+    const [newLocation] = await db.insert(savedLocations).values(location).returning();
+    return newLocation;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+  async deleteLocation(id: number): Promise<void> {
+    await db.delete(savedLocations).where(eq(savedLocations.id, id));
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async getStars(): Promise<Star[]> {
+    return await db.select().from(stars);
+  }
+  
+  async insertStar(star: Omit<Star, "id">): Promise<void> {
+    await db.insert(stars).values(star);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
