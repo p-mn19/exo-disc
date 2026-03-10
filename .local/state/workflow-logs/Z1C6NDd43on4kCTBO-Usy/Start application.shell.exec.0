@@ -1,0 +1,50 @@
+[1G[0K⠙[1G[0K
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K⠙[1G[0K3:11:32 PM [express] serving on port 5000
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m3:11:39 PM[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [33mwarning: [33mDuplicate "className" attribute in JSX element[33m
+62 |          className="p-4 bg-primary text-primary-foreground hover:bg-primary/80 rounded-full shadow-lg shadow-primary/2...
+63 |  
+64 |  ...s.tsx:45:55" data-component-name="Play" className="w-6 h-6" className="ml-1" />}
+   |                                                                 ^
+65 |          </button>
+66 |          
+[39m
+  Plugin: [35mvite:esbuild[39m
+  File: [36m/home/runner/workspace/client/src/components/controls/TimeControls.tsx[39m
+3:11:58 PM [express] GET /api/locations 304 in 17ms :: []
+3:15:27 PM [express] GET /api/stars 304 in 10ms :: [{"id":1,"hipId":32349,"name":"Sirius","ra":6.752,"dec":-16.716,"mag":-1.46,"constellation":"Canis Major"},{"id":2,"hipId":30438,"name":"Canopus","ra":6.399,"dec":-52.695,"mag":-0.74,"constellation":"Carina"},{"id":3,"hipId":71683,"name":"Rigil Kentaurus","ra":6.399,"dec":-52.695,"mag":-0.27,"constellation":"Centaurus"},{"id":4,"hipId":69673,"name":"Arcturus","ra":14.261,"dec":19.182,"mag":-0.05,"constellation":"Bootes"},{"id":5,"hipId":91262,"name":"Vega","ra":14.611,"dec":38.783,"mag":0.03,"constellation":"Lyra"},{"id":6,"hipId":24608,"name":"Capella","ra":6.399,"dec":-52.695,"mag":0.08,"constellation":"Auriga"},{"id":7,"hipId":24436,"name":"Rigel","ra":5.242,"dec":-8.201,"mag":0.18,"constellation":"Orion"},{"id":8,"hipId":37279,"name":"Procyon","ra":5.278,"dec":45.998,"mag":0.4,"constellation":"Auriga"},{"id":9,"hipId":7588,"name":"Achernar","ra":5.238,"dec":-57.236,"mag":0.45,"constellation":"Eridanus"},{"id":10,"hipId":27989,"name":"Betelgeuse","ra":5.919,"dec":7.407,"mag":0.45,"constellation":"Orion"},{"id":11,"hipId":68702,"name":"Hadar","ra":14.063,"dec":-60.373,"mag":0.61,"constellation":"Centaurus"},{"id":12,"hipId":91262,"name":"Altair","ra":18.615,"dec":38.783,"mag":0.76,"constellation":"Lyra"}]
